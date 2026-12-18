@@ -1,3 +1,4 @@
+import "./utils/env";
 import app from "./app";
 import { Env } from "./utils";
 
@@ -8,7 +9,7 @@ const start = async () => {
         
         await app.listen({ port: +PORT_NUMBER });
         console.log(`${APP_NAME} is initialized!`)
-        console.log(`Server is running on PORT 8000`)
+        console.log(`Server is running on PORT ${PORT_NUMBER}`)
     } catch (error) {
         console.error(error);
     }
