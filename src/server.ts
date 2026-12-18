@@ -8,8 +8,8 @@ const start = async () => {
         const APP_NAME = Env.APP_NAME;
         
         await app.listen({ port: +PORT_NUMBER });
-        console.log(`${APP_NAME} is initialized!`)
-        console.log(`Server is running on PORT ${PORT_NUMBER}`)
+        app.log.info(`${APP_NAME} is initialized!`)
+        app.log.info(`Server is running on PORT ${PORT_NUMBER}`)
     } catch (error) {
         console.error(error);
     }

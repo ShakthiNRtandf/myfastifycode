@@ -3,10 +3,10 @@ import cors from "@fastify/cors";
 import helmet from "@fastify/helmet";
 import routes from "./routes";
 import { dbPlugin } from "./plugins";
-import { errorHandler } from "./utils";
+import { errorHandler, logger } from "./utils";
 
 const app = Fastify({
-  logger: true,
+  loggerInstance: logger,
 });
 
 app.register(cors);
