@@ -1,47 +1,40 @@
 import type { PrismaClient } from "../generated/prisma/client";
-import bcrypt from "bcrypt";
 import { hashPassword } from "../helpers";
+import { AppError } from "../utils";
+import { RegisterUserInput } from "../types/users";
+import { createUser, existingUser, findAllUsers, findUserById } from "../repositories";
 
-interface RegisterUserInput {
-  name: string;
-  email: string;
-  password: string;
-}
-
-export const getAllUsers = async () => {
-  return [];
+export const getAllUsers = async (prisma: PrismaClient) => {
+  const users = await findAllUsers(prisma);
+  return users
 };
 
 export const registerUser = async (
   prisma: PrismaClient,
   data: RegisterUserInput,
 ) => {
-  const existingUser = await prisma.user.findUnique({
-    where: {
-      email: data.email,
-    },
-  });
+  const isUserThere = await existingUser(prisma, data.email);
 
-  if (existingUser) {
-    throw new Error("Email Already Exists");
+  if (isUserThere) {
+    throw new AppError("Email already exists", 409);
   }
 
-  const hashedPassword = await hashPassword(data.password)
+  const hashedPassword = await hashPassword(data.password);
+  const userData = {
+    ...data,
+    password: hashedPassword,
+  };
 
-  const user = await prisma.user.create({
-    data: {
-      name: data.name,
-      email: data.email,
-      password: hashedPassword,
-    },
-    select: {
-      id: true,
-      name: true,
-      email: true,
-      created_at: true,
-      updated_at: true,
-    },
-  });
+  const user = await createUser(prisma, userData);
+
+  return user;
+};
+
+export const getUserById = async (prisma: PrismaClient, id: number) => {
+  const user = await findUserById(prisma, id);
+  if (!user) {
+    throw new AppError("User not found", 404);
+  }
 
   return user;
 };

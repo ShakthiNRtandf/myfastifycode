@@ -1,68 +1,44 @@
 import { FastifyRequest, FastifyReply } from "fastify";
-import { getAllUsers, registerUser } from "../services";
-import { Prisma } from "../generated/prisma/client";
-
-interface RegisterBody {
-  name: string;
-  email: string;
-  password: string;
-}
+import { getAllUsers, getUserById, registerUser } from "../services";
+import { GetUserParams, RegisterBody } from "../types/users";
 
 export const registerUserController = async (
   request: FastifyRequest<{ Body: RegisterBody }>,
   reply: FastifyReply,
 ) => {
-  try {
-    const user = await registerUser(request.server.prisma, request.body);
+  const user = await registerUser(request.server.prisma, request.body);
 
-    return reply.sendSuccess({
-      statusCode: 201,
-      message: "User registered successfully",
-      data: user,
-    });
-  } catch (error) {
-    if (error instanceof Error && error.message === "EMAIL_ALREADY_EXISTS") {
-      return reply.sendError({
-        statusCode: 409,
-        message: "Email already exists",
-      });
-    }
-
-    if (
-      error instanceof Prisma.PrismaClientKnownRequestError &&
-      error.code === "P2002"
-    ) {
-      return reply.sendError({
-        statusCode: 409,
-        message: "Email already exists",
-      });
-    }
-
-    request.log.error(error);
-
-    return reply.sendError({
-      statusCode: 500,
-      message: "Internal server error",
-    });
-  }
+  return reply.status(201).send({
+    statusCode: 201,
+    message: "User registered successfully",
+    data: user,
+  });
 };
 
 export const getAllUsersController = async (
   request: FastifyRequest,
   reply: FastifyReply,
 ) => {
-  try {
-    const users = await getAllUsers();
+  const users = await getAllUsers(request.server.prisma);
 
-    return reply.sendSuccess({
-      message: "Users fetched successfully",
-      data: users,
-    });
-  } catch (error) {
-    request.log.error(error);
+  return reply.status(200).send({
+    statusCode: 200,
+    message: "Users fetched successfully",
+    data: users,
+  });
+};
 
-    return reply.sendError({
-      message: "Failed to fetch users",
-    });
-  }
+export const getUserByIdController = async (
+  request: FastifyRequest<{ Params: GetUserParams }>,
+  reply: FastifyReply,
+) => {
+  const id = Number(request.params.id);
+
+  const user = await getUserById(request.server.prisma, id);
+
+  return reply.status(201).send({
+    statusCode: 201,
+    message: "User fetched successfully",
+    data: user,
+  });
 };
