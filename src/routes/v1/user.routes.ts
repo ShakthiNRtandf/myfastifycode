@@ -1,10 +1,12 @@
 import { FastifyInstance } from "fastify";
 import { getAllUsersController, registerUserController } from "../../controllers/";
+import { getUserByIdController } from "../../controllers/user.controller";
 
 export default async function userRoutes(
   fastify: FastifyInstance
 ) {
   fastify.get("/users", getAllUsersController);
+  fastify.get("/users/:id", getUserByIdController);
 
   fastify.post(
     "/user-register",

@@ -36,8 +36,8 @@ export const getUserByIdController = async (
 
   const user = await getUserById(request.server.prisma, id);
 
-  return reply.status(201).send({
-    statusCode: 201,
+  return reply.status(200).send({
+    statusCode: 200,
     message: "User fetched successfully",
     data: user,
   });
