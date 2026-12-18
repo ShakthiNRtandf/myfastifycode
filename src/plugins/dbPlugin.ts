@@ -9,7 +9,7 @@ declare module "fastify" {
   }
 }
 
-const dbPlugin: FastifyPluginAsync = fp(async (fastify, opts) => {
+export const dbPlugin: FastifyPluginAsync = fp(async (fastify, opts) => {
   const adapter = new PrismaPg({
     connectionString: process.env.DATABASE_URL,
   });
@@ -23,5 +23,3 @@ const dbPlugin: FastifyPluginAsync = fp(async (fastify, opts) => {
     await instance.prisma.$disconnect();
   });
 });
-
-export default dbPlugin;

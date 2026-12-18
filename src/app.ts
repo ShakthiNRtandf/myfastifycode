@@ -2,7 +2,7 @@ import Fastify from "fastify";
 import cors from "@fastify/cors";
 import helmet from "@fastify/helmet";
 import routes from "./routes";
-import dbPlugin from "./plugins/dbPlugin";
+import { dbPlugin, responsePlugin } from "./plugins";
 
 const app = Fastify({
   logger: true,
@@ -10,9 +10,9 @@ const app = Fastify({
 
 app.register(cors);
 app.register(helmet);
-app.register(dbPlugin)
+app.register(dbPlugin);
 app.register(routes);
-
+app.register(responsePlugin);
 
 app.setErrorHandler((error: any, request, reply) => {
   if ("validation" in error && Array.isArray((error as any).validation)) {

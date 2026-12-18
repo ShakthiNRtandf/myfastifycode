@@ -1,1 +1,1 @@
-export { getAllUsersController } from "./user.controller";
+export { getAllUsersController, registerUserController } from "./user.controller";

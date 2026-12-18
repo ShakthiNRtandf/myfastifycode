@@ -1,5 +1,5 @@
 import app from "./app";
-import Env from "./utils/env";
+import Env from "./utils/configs";
 
 const start = async () => {
     try {

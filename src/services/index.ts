@@ -1,1 +1,1 @@
-export { getAllUsers } from "./user.service"
+export { getAllUsers, registerUser } from "./user.service"
