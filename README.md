@@ -15,11 +15,11 @@ Follow these steps to set up the project locally.
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/ShakthiNRtandf/myfastifycode.git
    ```
 2. Navigate to the project directory:
    ```bash
-   cd project-name
+   cd myfastifycode
    ```
 3. Install dependencies:
    ```bash
@@ -29,7 +29,7 @@ Follow these steps to set up the project locally.
 
 ## Configuration
 
-If your project uses environment variables, list them here. Create a `.env` file in the root directory and add:
+Create a `.env` file in the root directory and add:
 
 ```env
 DATABASE_URL=your_api_key_here
