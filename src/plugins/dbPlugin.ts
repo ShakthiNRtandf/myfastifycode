@@ -1,25 +1,11 @@
-import { PrismaClient } from "../generated/prisma/client";
-import { PrismaPg } from "@prisma/adapter-pg";
 import type { FastifyPluginAsync } from "fastify";
 import fp from "fastify-plugin";
+import { prisma } from "../lib/prisma";
 
-declare module "fastify" {
-  interface FastifyInstance {
-    prisma: PrismaClient;
-  }
-}
-
-export const dbPlugin: FastifyPluginAsync = fp(async (fastify, opts) => {
-  const adapter = new PrismaPg({
-    connectionString: process.env.DATABASE_URL,
-  });
-
-  const prisma = new PrismaClient({ adapter });
+export const dbPlugin: FastifyPluginAsync = fp(async (fastify) => {
   await prisma.$connect();
 
-  fastify.decorate("prisma", prisma);
-
-  fastify.addHook("onClose", async (instance) => {
-    await instance.prisma.$disconnect();
+  fastify.addHook("onClose", async () => {
+    await prisma.$disconnect();
   });
 });

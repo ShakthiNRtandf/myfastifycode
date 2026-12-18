@@ -6,7 +6,7 @@ export const registerUserController = async (
   request: FastifyRequest<{ Body: RegisterBody }>,
   reply: FastifyReply,
 ) => {
-  const user = await registerUser(request.server.prisma, request.body);
+  const user = await registerUser(request.body);
 
   return reply.status(201).send({
     statusCode: 201,
@@ -19,7 +19,7 @@ export const getAllUsersController = async (
   request: FastifyRequest,
   reply: FastifyReply,
 ) => {
-  const users = await getAllUsers(request.server.prisma);
+  const users = await getAllUsers();
 
   return reply.status(200).send({
     statusCode: 200,
@@ -34,7 +34,7 @@ export const getUserByIdController = async (
 ) => {
   const id = Number(request.params.id);
 
-  const user = await getUserById(request.server.prisma, id);
+  const user = await getUserById(id);
 
   return reply.status(200).send({
     statusCode: 200,

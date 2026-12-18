@@ -1,7 +1,7 @@
-import type { PrismaClient } from "../generated/prisma/client";
+import { prisma } from "../lib/prisma";
 import { RegisterUserInput } from "../types/users";
 
-export const findUserById = (prisma: PrismaClient, id: number) => {
+export const findUserById = (id: number) => {
   return prisma.user.findUnique({
     where: { id },
     select: {
@@ -14,7 +14,7 @@ export const findUserById = (prisma: PrismaClient, id: number) => {
   });
 };
 
-export const existingUser = async (prisma: PrismaClient, email: string) => {
+export const existingUser = async (email: string) => {
   return await prisma.user.findUnique({
     where: {
       email: email,
@@ -23,7 +23,6 @@ export const existingUser = async (prisma: PrismaClient, email: string) => {
 };
 
 export const createUser = async (
-  prisma: PrismaClient,
   data: RegisterUserInput,
 ) => {
   const user = await prisma.user.create({
@@ -44,7 +43,7 @@ export const createUser = async (
   return user;
 };
 
-export const findAllUsers = async (prisma: PrismaClient) => {
+export const findAllUsers = async () => {
   return prisma.user.findMany({
     select: {
       id: true,
