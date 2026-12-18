@@ -1,6 +1,6 @@
 # Fastify Application
 
-A Fastify starter template with essential boilerplate code, built manually without Claude or internal AI tools.
+A Fastify starter template with essential boilerplate code, I built manually without Claude or internal AI tools.
 
 ## Installation
 
